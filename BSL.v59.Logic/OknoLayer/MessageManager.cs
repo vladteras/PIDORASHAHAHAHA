@@ -17,7 +17,7 @@ public class MessageManager(Messaging messaging)
 
     private int LogicMessageReceived(LoginMessage loginMessage)
     {
-        if (loginMessage.ClientMajorVersion is not 59) return -1488; 
+        Console.WriteLine($"Login requested by client version {loginMessage.ClientMajorVersion}.{loginMessage.ClientMinor}.{loginMessage.ClientBuild}.");
         messaging.Send(new LoginOkMessage());
         messaging.Send(new OwnHomeDataMessage());
         
