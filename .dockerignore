@@ -1,0 +1,11 @@
+.git
+.vs
+.idea
+**/bin
+**/obj
+Screenshots
+*.user
+*.suo
+*.cache
+*.log
+

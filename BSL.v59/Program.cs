@@ -5,8 +5,21 @@ public static class Program
 {
     public static void Main(string[] args)
     {
-        new LaserTcpCentralGateway(9339).Start();
+        var port = ResolveListenPort();
+        new LaserTcpCentralGateway(port).Start();
 
-        for (;;) ;
+        Thread.Sleep(Timeout.Infinite);
+    }
+
+    private static ushort ResolveListenPort()
+    {
+        // Railway (and many PaaS) provide PORT for public networking.
+        var raw = Environment.GetEnvironmentVariable("PORT")
+                  ?? Environment.GetEnvironmentVariable("BSL_PORT");
+
+        if (UInt16.TryParse(raw, out var port) && port >= 1000)
+            return port;
+
+        return 9339;
     }
 }
